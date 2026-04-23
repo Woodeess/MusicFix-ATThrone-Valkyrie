@@ -53,12 +53,15 @@ atthrone_music_fix.exe "C:\path\to\your.exe" apply
 
 ## Safety
 
-- The patch is **two bytes read, two bytes written**. Nothing else is
-  touched.
+- The patch changes exactly **one byte** (the `JBE` opcode `0x76`
+  becomes `JB` `0x72`). The second byte of the instruction (the jump
+  distance, `0x04`) is unchanged. Nothing else in the EXE is touched.
 - Before writing, the tool verifies a 14-byte signature around the
   patch site. If the EXE doesn't match the expected version, the
   patcher refuses to do anything.
-- A backup copy of the original two bytes is saved next to the EXE.
+- A backup of the original two-byte instruction is saved next to the
+  EXE as `.bak_musicfix` (so `revert` works even on an already-patched
+  file).
 - Fully reversible with `revert`.
 
 ## Compatibility
